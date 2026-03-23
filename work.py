@@ -60,7 +60,7 @@ def post_note(issue_id, note, status_id=None):
     redmine_put(f"/issues/{issue_id}.json", {"issue": payload})
 
 def log_time(issue_id, started_at, elapsed_seconds, comment="", input_tokens=0, output_tokens=0, cost=0.0):
-    hours = round(elapsed_seconds / 3600, 4)
+    hours = round(elapsed_seconds / 3600, 6)
     t_read = time.strftime("%H:%M:%S", time.localtime(started_at))
     t_done = time.strftime("%H:%M:%S", time.localtime(started_at + elapsed_seconds))
     full_comment = (f"Read: {t_read}  Published: {t_done}  Elapsed: {elapsed_seconds:.1f}s"
@@ -74,7 +74,7 @@ def log_time(issue_id, started_at, elapsed_seconds, comment="", input_tokens=0, 
             json={"time_entry": {
                 "issue_id": issue_id,
                 "spent_on": datetime.date.today().isoformat(),
-                "hours": max(hours, 0.0001),
+                "hours": max(hours, 0.001),
                 "activity_id": 4,
                 "comments": full_comment,
             }}
